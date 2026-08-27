@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Salma Art | Original Paintings</title>
+<link rel="icon" type="image/png" href="logo.png">
+<link rel="stylesheet" href="web.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="logo">
+      <div class="mark"><img src="logo.png" alt="Salma Khaled Artist logo"></div>
+      <div>
+        <h2>Salma Art</h2>
+        <small>Paintings that tell a story</small>
+      </div>
+    </div>
+
+    <div class="search">
+      <input type="text" id="searchInput" placeholder="Search for a painting…">
+      <button onclick="searchProducts()" aria-label="Search">⌕</button>
+    </div>
+
+    <div class="header-actions">
+      <button class="add-painting-btn" onclick="openAddModal()">＋ Add Your Painting</button>
+      <button class="login-btn" onclick="openLogin()">👤 Sign in</button>
+
+      <div class="icon-wrap">
+        <button class="icon-btn" id="wishlistBtn" aria-label="Wishlist" onclick="togglePanel('wishlist')">
+          ♡<span class="count" id="wishlistCount" style="display:none">0</span>
+        </button>
+        <div class="panel" id="wishlistPanel">
+          <div class="panel-header">
+            <h4>Wishlist</h4>
+            <span class="panel-count" id="wishlistPanelCount">0 items</span>
+          </div>
+          <div class="panel-list" id="wishlistList"></div>
+        </div>
+      </div>
+
+      <div class="icon-wrap">
+        <button class="icon-btn" id="cartBtn" aria-label="Cart" onclick="togglePanel('cart')">
+          🛒<span class="count" id="cartCount" style="display:none">0</span>
+        </button>
+        <div class="panel" id="cartPanel">
+          <div class="panel-header">
+            <h4>Cart</h4>
+            <span class="panel-count" id="cartPanelCount">0 items</span>
+          </div>
+          <div class="panel-list" id="cartList"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- NAVIGATION -->
+  <nav class="nav">
+    <a href="#" class="active">Home</a>
+    <a href="#paintings">All Paintings</a>
+    <a href="#categories">Categories</a>
+    <a href="#about">About the Artist</a>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-text">
+      <span class="eyebrow">Art Collection 2026</span>
+      <h1>Your painting isn't <br><em>decor</em> — it's a story.</h1>
+      <p>Discover a collection of original artworks, thoughtfully created to bring a distinctive feeling into your space.</p>
+      <div class="hero-actions">
+        <button class="btn-primary" onclick="scrollToPaintings()">Explore the Collection →</button>
+        <button class="btn-secondary" onclick="openAddModal()">Add Your Painting</button>
+      </div>
+    </div>
+
+    <div class="hero-art">
+      <div class="frame">
+        <div class="canvas">🎨</div>
+        <div class="frame-tag">Original Work</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATEGORIES -->
+  <section class="categories" id="categories">
+    <div class="section-title">
+      <span class="eyebrow">Discover Our Collection</span>
+      <h2>Shop by Category</h2>
+    </div>
+
+    <div class="category-grid">
+      <button class="cat-btn active" data-filter="all" onclick="filterProducts('all', this)">
+        <span class="emoji">🎨</span>
+        <span>All Paintings</span>
+      </button>
+      <button class="cat-btn" data-filter="nature" onclick="filterProducts('nature', this)">
+        <span class="emoji">🌿</span>
+        <span>Nature</span>
+      </button>
+      <button class="cat-btn" data-filter="portrait" onclick="filterProducts('portrait', this)">
+        <span class="emoji">👩🏻</span>
+        <span>Portrait</span>
+      </button>
+      <button class="cat-btn" data-filter="abstract" onclick="filterProducts('abstract', this)">
+        <span class="emoji">🌀</span>
+        <span>Abstract</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- PRODUCTS -->
+  <section class="products-section" id="paintings">
+    <div class="products-header">
+      <div>
+        <span class="eyebrow">Our Picks</span>
+        <h2>Latest Paintings</h2>
+      </div>
+      <button class="view-all" onclick="filterProducts('all')">View All →</button>
+    </div>
+
+    <!-- Cards are rendered here by web.js (loadProducts / renderProducts) -->
+    <div class="products-grid" id="productsGrid"></div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <div class="about-portrait">🖌️</div>
+    <div>
+      <span class="eyebrow">Who Am I?</span>
+      <h2>Every painting starts with a story.</h2>
+      <p>I'm Salma, an artist passionate about turning emotions and ideas into paintings that give every space a character of its own.</p>
+      <button type="button">Learn More About Me →</button>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">Salma Art</div>
+    <p>Original paintings, made with love 🤍</p>
+    <div class="social">
+      <a href="https://www.instagram.com/skhandmade2022?igsi=MXJpbXdrMmNzOGttcg%3D%3D&utm_source=qr">Instagram</a>
+      <a href="#">Facebook</a>
+      <a href="#">TikTok</a>
+    </div>
+    <small>© 2026 Salma Art. All rights reserved.</small>
+  </footer>
+
+  <!-- LOGIN MODAL -->
+  <div class="modal" id="loginModal">
+    <div class="login-box">
+      <button class="close" onclick="closeLogin()" aria-label="Close">×</button>
+      <div class="login-mark"><img src="logo.png" alt="Salma Khaled Artist logo"></div>
+      <h2>Welcome back 🤍</h2>
+      <p>Sign in to continue shopping</p>
+
+      <form onsubmit="login(event)">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" placeholder="example@email.com" required>
+
+        <label for="password">Password</label>
+        <input type="password" id="password" placeholder="••••••••" required>
+
+        <button type="submit" class="login-submit">Sign In</button>
+      </form>
+
+      <div class="divider"><span>or</span></div>
+
+      <button type="button" class="google-btn">Continue with Google</button>
+
+      <p class="register">Don't have an account? <a href="#">Create one</a></p>
+    </div>
+  </div>
+
+  <!-- ADD PAINTING MODAL (the real "upload" flow) -->
+  <div class="modal" id="addModal">
+    <div class="add-box">
+      <button class="close" onclick="closeAddModal()" aria-label="Close">×</button>
+      <div class="login-mark"><img src="logo.png" alt="Salma Khaled Artist logo"></div>
+      <h2>Add Your Painting</h2>
+      <p>Upload a photo and a few details — it'll appear in the gallery immediately, with its own page and an Add to Cart button.</p>
+
+      <div class="form-error" id="addFormError"></div>
+
+      <form id="addForm">
+        <label for="addImage">Photo of the painting</label>
+        <div class="upload-drop" id="addDropZone">
+          <img class="preview" id="addPreview" alt="Preview of the uploaded painting">
+          <span class="upload-hint">Click to choose a photo, or drag one here</span>
+          <input type="file" id="addImage" accept="image/*">
+        </div>
+
+        <label for="addTitle">Title</label>
+        <input type="text" id="addTitle" placeholder="e.g. Sunset Over the Nile" required>
+
+        <div class="form-row">
+          <div>
+            <label for="addCategory">Category</label>
+            <select id="addCategory">
+              <option value="nature">Nature</option>
+              <option value="portrait">Portrait</option>
+              <option value="abstract">Abstract</option>
+            </select>
+          </div>
+          <div>
+            <label for="addPrice">Price (EGP)</label>
+            <input type="number" id="addPrice" placeholder="1500" min="0" required>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div>
+            <label for="addMedium">Medium</label>
+            <input type="text" id="addMedium" placeholder="e.g. Oil on canvas">
+          </div>
+          <div>
+            <label for="addDimensions">Dimensions</label>
+            <input type="text" id="addDimensions" placeholder="e.g. 60 × 80 cm">
+          </div>
+        </div>
+
+        <label for="addDescription">Description</label>
+        <textarea id="addDescription" placeholder="Tell the story behind this piece…"></textarea>
+
+        <button type="submit" class="login-submit" id="addSubmitBtn">Publish Painting</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- DETAILS MODAL -->
+  <div class="modal" id="detailsModal">
+    <div class="details-box">
+      <button class="close" onclick="closeDetails()" aria-label="Close" style="z-index:5;">×</button>
+
+      <div class="details-visual">
+        <span class="badge" id="detailsBadge" style="display:none;">Sale</span>
+        <div class="canvas-lg" id="detailsCanvas">🎨</div>
+      </div>
+
+      <div class="details-content">
+        <span class="category" id="detailsCategory">Category</span>
+        <h2 id="detailsTitle">Painting Title</h2>
+        <div class="rating" id="detailsRating">★★★★★ <small>(0)</small></div>
+
+        <div class="price">
+          <strong id="detailsPrice">0</strong>
+          <span>EGP</span>
+          <del id="detailsOldPrice" style="display:none;"></del>
+        </div>
+
+        <div class="details-block">
+          <h4>About This Piece</h4>
+          <p id="detailsDescription">Description goes here.</p>
+        </div>
+
+        <div class="details-meta">
+          <div><span>Medium</span><strong id="detailsMedium">—</strong></div>
+          <div><span>Dimensions</span><strong id="detailsDimensions">—</strong></div>
+        </div>
+
+        <div class="details-block" id="detailsPaletteBlock">
+          <h4>Color Palette</h4>
+          <div class="palette-swatches" id="detailsPalette"></div>
+        </div>
+
+        <div class="details-actions">
+          <button class="add-cart" id="detailsAddCart" onclick="addToCartFromDetails()">Add to Cart</button>
+          <button class="favorite-lg" id="detailsFavorite" onclick="toggleWishlistFromDetails()" aria-label="Add to wishlist">♡</button>
+          <button class="delete-lg" onclick="deleteProductFromDetails()" aria-label="Remove this painting">🗑</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="web.js"></script>
+</body>
+</html>
